@@ -1,0 +1,131 @@
+/* Base styles for the whole site.
+   These replace the Vite starter styles, which centered everything. */
+
+:root {
+  /* Colors live in variables so the whole look can change in one place.
+     Every text color here passes WCAG AA contrast on its background. */
+  --color-text: #2b2b2b;
+  --color-muted: #5c5c5c;
+  --color-background: #faf8f5;
+  --color-card: #ffffff;
+  --color-accent: #2f5d50; /* deep green */
+  --color-accent-dark: #24493f; /* hover color */
+  --color-border: #e2ddd5;
+
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  line-height: 1.5;
+}
+
+/* Makes width include padding and borders, so sizes are predictable */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+}
+
+.site-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* ---------- Page layout ---------- */
+
+/* Keeps content from stretching too wide on big screens */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* auto-fill makes as many 240px columns as fit,
+   so the grid adjusts to phones and wide screens without extra code */
+.product-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---------- Product card ---------- */
+
+/* Flex column lets the button sit at the bottom of every card,
+   even when descriptions are different lengths */
+.product-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.product-category {
+  margin: 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.product-name {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* flex-grow pushes the price and button down to the bottom */
+.product-description {
+  margin: 0;
+  color: var(--color-muted);
+  flex-grow: 1;
+}
+
+.product-price {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--color-accent-dark);
+}
+
+/* A clear outline for keyboard users only (mouse clicks don't show it) */
+.button:focus-visible {
+  outline: 3px solid #f2b705;
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  background-color: #d6d2cc;
+  color: #4a4a4a;
+  cursor: not-allowed;
+}
