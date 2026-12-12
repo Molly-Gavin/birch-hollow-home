@@ -4,15 +4,10 @@ import { formatPrice } from "../utils/formatPrice";
 import AddToCartButton from "../components/AddToCartButton";
 
 function ProductPage() {
-  // useParams reads the changing part of the address.
-  // For /products/stoneware-mug, productId is "stoneware-mug".
+  // For /products/stoneware-mug, productId is "stoneware-mug"
   const { productId } = useParams();
-
-  // find() returns the first matching product, or undefined if none match
   const product = products.find((item) => item.id === productId);
 
-  // TypeScript knows product might be undefined,
-  // so it won't let us use product.name until we handle that case
   if (!product) {
     return (
       <>
@@ -26,21 +21,30 @@ function ProductPage() {
   }
 
   return (
-    <article className="product-detail">
+    <>
       <title>{`${product.name} | Birch Hollow Home`}</title>
 
       <p>
         <Link to="/">Back to all products</Link>
       </p>
 
-      <p className="product-category">{product.category}</p>
-      <h1>{product.name}</h1>
-      <p className="product-price">{formatPrice(product.priceInCents)}</p>
-      <p>{product.description}</p>
+      {/* Two columns on wide screens, one column on phones */}
+      <div className="product-layout">
+        <img
+          src={product.image}
+          alt={product.imageAlt}
+          className="product-detail-image"
+        />
 
-      {/* Same shared button as the product cards */}
-      <AddToCartButton product={product} />
-    </article>
+        <article className="product-detail">
+          <p className="product-category">{product.category}</p>
+          <h1>{product.name}</h1>
+          <p className="product-price">{formatPrice(product.priceInCents)}</p>
+          <p>{product.description}</p>
+          <AddToCartButton product={product} />
+        </article>
+      </div>
+    </>
   );
 }
 

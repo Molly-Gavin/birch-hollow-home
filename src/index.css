@@ -288,3 +288,80 @@ a:focus-visible {
 .button-secondary:hover {
   background-color: #e8efec;
 }
+
+/* ---------- Photos ---------- */
+
+/* aspect-ratio keeps every card photo the same shape,
+   and object-fit: cover crops the photo to fill it without stretching */
+.product-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+
+/* A soft shadow makes the cards look lifted off the page */
+.product-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Product page layout ---------- */
+
+/* auto-fit makes two columns when there's room and one when there isn't */
+.product-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.product-detail-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ---------- Home page banner ---------- */
+
+/* position: relative lets the text box sit on top of the photo */
+.banner {
+  position: relative;
+  margin-bottom: 2rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.banner-image {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+/* The solid green box keeps the white text readable
+   no matter how light or busy the photo is */
+.banner-text {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  max-width: 28rem;
+  padding: 1rem 1.25rem;
+  background-color: rgba(36, 73, 63, 0.92);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.banner-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.banner-subtitle {
+  margin: 0.25rem 0 0;
+}

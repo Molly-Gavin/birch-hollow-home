@@ -1,6 +1,13 @@
-// "import type" brings in only the type, not real code.
-// This project's settings require "import type" for types.
 import type { Product } from "../types";
+
+// Importing a photo gives back its file location as text.
+// Vite also checks the file exists, so a typo in a name shows an error right away.
+import mapleRidgeThrowImage from "../assets/products/maple-ridge-throw.jpg";
+import lakesideFleeceBlanketImage from "../assets/products/blue-lakeside-blanket.jpg";
+import stonewareMugImage from "../assets/products/stoneware-mug.jpg";
+import mapleCuttingBoardImage from "../assets/products/maple-cutting-board.jpg";
+import balsamFirCandleImage from "../assets/products/balsam-fir-candle.jpg";
+import sugarhouseCandleImage from "../assets/products/sugarhouse-candle.jpg";
 
 // Product[] means "a list of Products".
 // If any item is missing a field or has the wrong kind of value, VS Code underlines it in red.
@@ -12,6 +19,8 @@ export const products: Product[] = [
     priceInCents: 8900,
     category: "Blankets",
     inStock: true,
+    image: mapleRidgeThrowImage,
+    imageAlt: "Red plaid wool blanket",
   },
   {
     id: "lakeside-fleece-blanket",
@@ -20,6 +29,8 @@ export const products: Product[] = [
     priceInCents: 4500,
     category: "Blankets",
     inStock: true,
+    image: lakesideFleeceBlanketImage,
+    imageAlt: "Folded blue fleece blanket",
   },
   {
     id: "stoneware-mug",
@@ -28,6 +39,8 @@ export const products: Product[] = [
     priceInCents: 2400,
     category: "Kitchen",
     inStock: true,
+    image: stonewareMugImage,
+    imageAlt: "Ceramic mug of coffee",
   },
   {
     id: "maple-cutting-board",
@@ -35,7 +48,9 @@ export const products: Product[] = [
     description: "Solid maple board with a juice groove around the edge.",
     priceInCents: 5200,
     category: "Kitchen",
-    inStock: false, // sold out, so we can test how the site handles it later
+    inStock: false, // sold out, so we can test how the site handles it
+    image: mapleCuttingBoardImage,
+    imageAlt: "Wooden cutting board on a kitchen counter",
   },
   {
     id: "balsam-fir-candle",
@@ -44,6 +59,8 @@ export const products: Product[] = [
     priceInCents: 2200,
     category: "Candles",
     inStock: true,
+    image: balsamFirCandleImage,
+    imageAlt: "Lit candle with pine branches",
   },
   {
     id: "sugarhouse-candle",
@@ -52,5 +69,7 @@ export const products: Product[] = [
     priceInCents: 2200,
     category: "Candles",
     inStock: true,
+    image: sugarhouseCandleImage,
+    imageAlt: "Lit candle in a glass jar",
   },
 ];

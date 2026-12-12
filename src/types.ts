@@ -1,13 +1,14 @@
 // A "type" describes the shape of some data.
 // Every product in the store must have exactly these fields.
-// "export" lets other files import and use this type.
 export type Product = {
-  id: string; // unique id; later it becomes part of the web address
+  id: string; // unique id; also part of the web address and the photo name
   name: string;
   description: string;
-  priceInCents: number; // stored in cents so the math stays exact (computers handle 0.1 + 0.2 badly)
+  priceInCents: number; // stored in cents so the math stays exact
   category: "Blankets" | "Kitchen" | "Candles"; // only these three words are allowed
-  inStock: boolean; // true or false
+  inStock: boolean;
+  image: string; // the photo's file location (Vite fills this in)
+  imageAlt: string; // describes the photo for screen reader users
 };
 
 // One line in the cart: which product, and how many.
