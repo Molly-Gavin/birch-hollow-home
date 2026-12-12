@@ -1,6 +1,40 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { CartContext } from "./CartContext";
 import type { CartItem } from "../types";
+
+// The name the cart is saved under in the browser's storage
+const STORAGE_KEY = "birch-hollow-cart";
+
+// Reads the saved cart when the site loads.
+// Returns an empty cart if nothing is saved or the saved data is broken.
+function loadCart(): CartItem[] {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) {
+      return [];
+    }
+
+    // "unknown" means TypeScript won't let us use this
+    // until we've checked what it actually is
+    const parsed: unknown = JSON.parse(saved);
+
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+
+    // "item is CartItem" is a type guard: only items that pass
+    // these checks are kept, and TypeScript then trusts they're CartItems
+    return parsed.filter(
+      (item): item is CartItem =>
+        typeof item?.productId === "string" &&
+        typeof item?.quantity === "number" &&
+        item.quantity >= 1,
+    );
+  } catch {
+    // Broken data or storage turned off: start with an empty cart
+    return [];
+  }
+}
 
 // ReactNode means "anything React can display"
 type CartProviderProps = {
@@ -8,8 +42,21 @@ type CartProviderProps = {
 };
 
 function CartProvider({ children }: CartProviderProps) {
-  // The cart starts empty. <CartItem[]> means "a list of CartItems".
-  const [items, setItems] = useState<CartItem[]>([]);
+  // Passing loadCart (without parentheses) means React runs it
+  // only once, when the site first loads
+  const [items, setItems] = useState<CartItem[]>(loadCart);
+
+  // useEffect runs after the cart changes.
+  // [items] means "run this again whenever items changes".
+  useEffect(() => {
+    try {
+      // Storage only holds text, so JSON.stringify turns the list into text
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // Storage can be full or blocked in private browsing.
+      // The cart still works; it just won't survive a refresh.
+    }
+  }, [items]);
 
   function addToCart(productId: string) {
     // "current" is the cart as it is right now.
