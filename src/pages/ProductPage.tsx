@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router";
 import { products } from "../data/products";
 import { formatPrice } from "../utils/formatPrice";
+import AddToCartButton from "../components/AddToCartButton";
 
 function ProductPage() {
   // useParams reads the changing part of the address.
@@ -37,15 +38,8 @@ function ProductPage() {
       <p className="product-price">{formatPrice(product.priceInCents)}</p>
       <p>{product.description}</p>
 
-      {product.inStock ? (
-        <button type="button" className="button">
-          Add to cart
-        </button>
-      ) : (
-        <button type="button" className="button" disabled>
-          Sold out
-        </button>
-      )}
+      {/* Same shared button as the product cards */}
+      <AddToCartButton product={product} />
     </article>
   );
 }
