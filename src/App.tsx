@@ -1,26 +1,38 @@
-import { products } from "./data/products";
-import ProductCard from "./components/ProductCard";
+import { Link, Route, Routes } from "react-router";
+import HomePage from "./pages/HomePage";
+import ProductPage from "./pages/ProductPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import { useCart } from "./context/useCart";
 
 function App() {
+  // The header shows how many things are in the cart
+  const { itemCount } = useCart();
+
   return (
-    // <> and </> group elements without adding an extra box to the page
     <>
       <header className="site-header">
-        <p className="site-name">Birch Hollow Home</p>
+        <Link to="/" className="site-name">
+          Birch Hollow Home
+        </Link>
+
+        <Link to="/cart" className="cart-link">
+          Cart ({itemCount})
+        </Link>
+
+        {/* aria-live makes screen readers announce changes to this text,
+            so blind users hear when something is added. It's hidden on screen
+            because sighted users already see the count change. */}
+        <p className="visually-hidden" aria-live="polite">
+          {itemCount} {itemCount === 1 ? "item" : "items"} in cart
+        </p>
       </header>
 
       <main className="page">
-        <h1>Shop all</h1>
-
-        {/* A list lets screen readers announce "list, 6 items" */}
-        <ul className="product-grid">
-          {products.map((product) => (
-            <li key={product.id}>
-              {/* Passing the product in as a prop */}
-              <ProductCard product={product} />
-            </li>
-          ))}
-        </ul>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/products/:productId" element={<ProductPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
     </>
   );

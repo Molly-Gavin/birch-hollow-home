@@ -9,3 +9,11 @@ export type Product = {
   category: "Blankets" | "Kitchen" | "Candles"; // only these three words are allowed
   inStock: boolean; // true or false
 };
+
+// One line in the cart: which product, and how many.
+// We store only the id, then look up the full product when needed,
+// so the cart never holds an outdated price or name.
+export type CartItem = {
+  productId: string;
+  quantity: number;
+};
