@@ -36,7 +36,6 @@ function loadCart(): CartItem[] {
   }
 }
 
-// ReactNode means "anything React can display"
 type CartProviderProps = {
   children: ReactNode;
 };
@@ -46,11 +45,9 @@ function CartProvider({ children }: CartProviderProps) {
   // only once, when the site first loads
   const [items, setItems] = useState<CartItem[]>(loadCart);
 
-  // useEffect runs after the cart changes.
-  // [items] means "run this again whenever items changes".
+  // Saves the cart whenever it changes
   useEffect(() => {
     try {
-      // Storage only holds text, so JSON.stringify turns the list into text
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch {
       // Storage can be full or blocked in private browsing.
@@ -59,9 +56,6 @@ function CartProvider({ children }: CartProviderProps) {
   }, [items]);
 
   function addToCart(productId: string) {
-    // "current" is the cart as it is right now.
-    // We build a new list instead of changing the old one,
-    // because React only redraws when it gets a new list.
     setItems((current) => {
       const existing = current.find((item) => item.productId === productId);
 
@@ -88,19 +82,29 @@ function CartProvider({ children }: CartProviderProps) {
   }
 
   function removeFromCart(productId: string) {
-    // filter keeps every item except the one being removed
     setItems((current) =>
       current.filter((item) => item.productId !== productId),
     );
+  }
+
+  // NEW: empties the cart after an order is placed
+  function clearCart() {
+    setItems([]);
   }
 
   // Total number of things in the cart (two mugs count as 2)
   const itemCount = items.reduce((total, item) => total + item.quantity, 0);
 
   return (
-    // Everything inside this can use the cart
     <CartContext
-      value={{ items, itemCount, addToCart, updateQuantity, removeFromCart }}
+      value={{
+        items,
+        itemCount,
+        addToCart,
+        updateQuantity,
+        removeFromCart,
+        clearCart,
+      }}
     >
       {children}
     </CartContext>

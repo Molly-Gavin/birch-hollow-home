@@ -2,6 +2,7 @@ import { Link, Route, Routes } from "react-router";
 import HomePage from "./pages/HomePage";
 import ProductPage from "./pages/ProductPage";
 import CartPage from "./pages/CartPage";
+import CheckoutPage from "./pages/CheckoutPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { useCart } from "./context/useCart";
 import { useFocusOnPageChange } from "./hooks/useFocusOnPageChange";
@@ -35,6 +36,8 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/products/:productId" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
+          {/* NEW: the checkout page */}
+          <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

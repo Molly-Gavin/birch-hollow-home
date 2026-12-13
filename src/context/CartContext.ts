@@ -10,9 +10,9 @@ export type CartContextValue = {
   addToCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   removeFromCart: (productId: string) => void;
+  clearCart: () => void; // empties the cart after an order
 };
 
 // Context lets any component reach the cart without passing it down by hand.
-// The <...> tells createContext what type it holds.
 // It starts as null, and CartProvider fills it in.
 export const CartContext = createContext<CartContextValue | null>(null);

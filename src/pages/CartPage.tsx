@@ -8,8 +8,7 @@ function CartPage() {
 
   // The cart only stores ids and quantities.
   // Here we pair each cart item with its full product details.
-  // flatMap lets us skip any item whose product can't be found,
-  // so one bad id can't crash the page.
+  // flatMap lets us skip any item whose product can't be found.
   const lines = items.flatMap((item) => {
     const product = products.find((p) => p.id === item.productId);
     return product ? [{ ...item, product }] : [];
@@ -44,7 +43,10 @@ function CartPage() {
         {lines.map((line) => (
           <li key={line.productId} className="cart-line">
             <div className="cart-line-info">
-              <Link to={`/products/${line.productId}`} className="cart-line-name">
+              <Link
+                to={`/products/${line.productId}`}
+                className="cart-line-name"
+              >
                 {line.product.name}
               </Link>
               <span>{formatPrice(line.product.priceInCents)} each</span>
@@ -63,8 +65,7 @@ function CartPage() {
                   // Input boxes always give text, so turn it into a number
                   const value = Number(event.target.value);
 
-                  // Ignore blanks and zero so the item doesn't vanish while typing.
-                  // Removing is the Remove button's job.
+                  // Ignore blanks and zero so the item doesn't vanish while typing
                   if (value >= 1) {
                     updateQuantity(line.productId, Math.min(value, 99));
                   }
@@ -76,8 +77,7 @@ function CartPage() {
               {formatPrice(line.product.priceInCents * line.quantity)}
             </span>
 
-            {/* The hidden text makes screen readers say "Remove Stoneware Mug"
-                instead of five buttons that all just say "Remove" */}
+            {/* The hidden text makes screen readers say "Remove Stoneware Mug" */}
             <button
               type="button"
               className="button button-secondary"
@@ -92,9 +92,13 @@ function CartPage() {
 
       <p className="cart-subtotal">Subtotal: {formatPrice(subtotal)}</p>
 
-      <p>
+      {/* NEW: Keep shopping on the left, checkout on the right */}
+      <div className="cart-actions">
         <Link to="/">Keep shopping</Link>
-      </p>
+        <Link to="/checkout" className="button">
+          Go to checkout
+        </Link>
+      </div>
     </>
   );
 }
