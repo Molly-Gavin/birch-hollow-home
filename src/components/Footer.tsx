@@ -60,7 +60,12 @@ function Footer() {
             <ul>
               {section.links.map((link) => (
                 <li key={link.label}>
-                  <Link to={link.to}>{link.label}</Link>
+                                    {/* state is a note that travels with the link.
+                      It tells the focus hook to jump to the top,
+                      even when only the filter changes. */}
+                  <Link to={link.to} state={{ moveFocus: true }}>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
