@@ -501,4 +501,14 @@ a.button {
 }
 
 /* Dark red that passes contrast on white */
-.form-error
+.form-error {
+  margin: 0;
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.checkout-total {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}

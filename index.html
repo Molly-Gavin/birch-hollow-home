@@ -1,12 +1,24 @@
 <!doctype html>
+<!-- lang="en" tells screen readers which language to pronounce -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Makes the site fit phone screens instead of showing a tiny desktop page -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>shop-site</title>
+
+    <!-- The summary search engines and link previews show -->
+    <meta
+      name="description"
+      content="Birch Hollow Home is a demo online store for blankets, mugs, and candles, built with React and TypeScript."
+    />
+
+    <!-- Shows briefly while the site loads; each page then sets its own title -->
+    <title>Birch Hollow Home</title>
   </head>
   <body>
+    <!-- React draws the whole site inside this one div -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

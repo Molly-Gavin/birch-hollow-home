@@ -17,6 +17,13 @@ type Confirmation = {
   email: string;
 };
 
+// Makes a demo order number from the current time.
+// It lives outside the component because it gives a different result
+// every time, and React components should stay predictable.
+function createOrderNumber(): string {
+  return `BH${Date.now().toString().slice(-6)}`;
+}
+
 function CheckoutPage() {
   const { items, clearCart } = useCart();
 
@@ -57,9 +64,7 @@ function CheckoutPage() {
   // A real store would send the order to a payment company here.
   // This demo never sends card details anywhere.
   function onSubmit(values: CheckoutFormValues) {
-    // A made up order number based on the current time
-    const orderNumber = `BH${Date.now().toString().slice(-6)}`;
-    setConfirmation({ orderNumber, email: values.email });
+    setConfirmation({ orderNumber: createOrderNumber(), email: values.email });
     clearCart();
   }
 
