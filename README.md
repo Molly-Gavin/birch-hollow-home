@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# Birch Hollow Home
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A demo online store for a fictional Vermont home goods shop, built with React and TypeScript.
 
-Currently, two official plugins are available:
+**Live site:** https://molly-gavin.github.io/birch-hollow-home/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This is a practice project. No real orders are placed, and the checkout form never sends payment details anywhere.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Product grid with category filters that have their own shareable web addresses
+- Product detail pages and a not found page, using React Router
+- Shopping cart shared across pages with React Context, saved in the browser so it survives a refresh
+- Cart page with quantity changes, item removal, and a running subtotal
+- Checkout form with validation from Zod and React Hook Form
+- Automatic publishing to GitHub Pages with GitHub Actions
 
-## Expanding the ESLint configuration
+## Accessibility
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Accessibility was part of the build from the start, measured against WCAG 2.2:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Every page sets its own title, and focus moves to the main heading after each page change
+- Screen readers hear when an item is added to the cart
+- Form fields have visible labels, hints, and error messages connected with aria-describedby
+- Personal fields use autocomplete (WCAG 1.3.5)
+- Clear keyboard focus outlines on every link, button, and field
+- Product cards are fully clickable while keeping a single link for screen readers
+- Text colors meet WCAG AA contrast
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Built with
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React 19
+- TypeScript
+- Vite
+- React Router
+- React Hook Form and Zod
+- ESLint
+- GitHub Actions and GitHub Pages
 
-```
+## Run it on your computer
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+You need Node.js 22 or newer.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+    npm install
+    npm run dev
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Then open http://localhost:5173 in your browser.
 
-```
+## Photo credits
+
+- Maple Ridge Wool Throw: Paolo Chiabrando, Unsplash 
+- Lakeside Fleece Blanket: Olga Kovalski, Unsplash
+- Stoneware Mug: Annie Spratt, Unsplash
+- Maple Cutting Board: Sergey Kotenev, Unsplash
+- Balsam Fir Candle: Joanna Kosinska, Unsplash
+- Sugarhouse Candle: Paolo Nicolello, Unsplash
+- Home page banner: Clay Banks, Unsplash

@@ -1,0 +1,63 @@
+# The name shown in the GitHub Actions tab
+name: Deploy to GitHub Pages
+
+# When to run: on every push to main,
+# or by hand from the Actions tab
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permission to publish to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# If two pushes happen close together, only the newest one publishes
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Get a copy of the code
+      - uses: actions/checkout@v5
+
+      # Install Node, the same tool that runs Vite on your Mac
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      # Install the exact package versions listed in package-lock.json
+      - run: npm ci
+
+      # Stop here if ESLint finds errors, so broken code never goes live
+      - run: npm run lint
+
+      # Build the site for the /birch-hollow-home/ subfolder
+      - run: npm run build -- --base=/birch-hollow-home/
+
+      # GitHub Pages doesn't know about React Router's pages.
+      # If someone refreshes on /cart, GitHub looks for 404.html,
+      # so we make it a copy of the site and React Router takes over.
+      - run: cp dist/index.html dist/404.html
+
+      # Hand the finished site to GitHub Pages
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    # Only publish after the build step succeeds
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
