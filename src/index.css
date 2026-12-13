@@ -512,3 +512,180 @@ a.button {
   font-size: 1.25rem;
   font-weight: 700;
 }
+
+/* ---------- Keep the footer at the bottom ---------- */
+
+/* Makes the site at least as tall as the window,
+   so on short pages the footer still sits at the bottom
+   instead of floating in the middle */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The main area stretches to fill the extra space */
+.page {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+/* ---------- Footer ---------- */
+
+/* Darker green than the header; white text on it passes WCAG AAA contrast */
+.site-footer {
+  margin-top: 3rem;
+  padding: 2.5rem 1.5rem 1.5rem;
+  background-color: var(--color-accent-dark);
+  color: #ffffff;
+}
+
+/* As many 200px columns as fit: four on a laptop, one on a phone */
+.footer-columns {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.footer-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.footer-column ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Links stay underlined, so they look clickable without relying on color */
+.site-footer a {
+  color: #ffffff;
+}
+
+.site-footer a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.footer-text {
+  margin: 0 0 0.75rem;
+}
+
+/* ---------- Footer signup form ---------- */
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.newsletter-form .form-field {
+  width: 100%;
+}
+
+/* The dark red error color is unreadable on green,
+   so footer errors use a light pink that passes contrast there */
+.site-footer .form-error {
+  color: #ffd7d2;
+}
+
+.site-footer .form-field input[aria-invalid="true"] {
+  border-color: #ffd7d2;
+}
+
+/* A white button that stands out on the green footer */
+.button-light {
+  background-color: #ffffff;
+  color: var(--color-accent-dark);
+}
+
+.button-light:hover {
+  background-color: #e8efec;
+}
+
+.newsletter-status {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+
+/* ---------- Footer bottom row ---------- */
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  font-size: 0.9rem;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* ---------- Information pages ---------- */
+/* Our story, Contact and hours, Shipping and returns, Accessibility */
+
+/* A narrow column keeps long text easy to read.
+   About 70 characters per line is a common guideline. */
+.info-page {
+  max-width: 680px;
+}
+
+/* Extra space above each section heading separates the topics */
+.info-page h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+/* A little space between list items makes long lists easier to scan */
+.info-page li {
+  margin-bottom: 0.4rem;
+}
+
+/* Browsers show <address> in italics by default, which is harder to read */
+.contact-details {
+  font-style: normal;
+}
+
+.contact-details p {
+  margin: 0 0 0.5rem;
+}
+
+/* ---------- Tables (store hours, shipping options) ---------- */
+
+.hours-table {
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+  border-collapse: collapse; /* joins the cell borders into single lines */
+  background-color: var(--color-card);
+}
+
+/* The caption names the table on screen too, not only for screen readers */
+.hours-table caption {
+  margin-bottom: 0.5rem;
+  text-align: left;
+  font-weight: 700;
+}
+
+.hours-table th,
+.hours-table td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+/* The column headings get a light green background,
+   so they stand apart from the rows of data */
+.hours-table thead th {
+  background-color: #e8efec;
+}

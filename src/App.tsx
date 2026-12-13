@@ -3,7 +3,12 @@ import HomePage from "./pages/HomePage";
 import ProductPage from "./pages/ProductPage";
 import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
+import AboutPage from "./pages/AboutPage";
+import ContactPage from "./pages/ContactPage";
+import ShippingPage from "./pages/ShippingPage";
+import AccessibilityPage from "./pages/AccessibilityPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import Footer from "./components/Footer";
 import { useCart } from "./context/useCart";
 import { useFocusOnPageChange } from "./hooks/useFocusOnPageChange";
 
@@ -33,14 +38,25 @@ function App() {
 
       <main className="page">
         <Routes>
+          {/* Shopping pages */}
           <Route path="/" element={<HomePage />} />
           <Route path="/products/:productId" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
-          {/* NEW: the checkout page */}
           <Route path="/checkout" element={<CheckoutPage />} />
+
+          {/* NEW: information pages linked from the footer */}
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/shipping" element={<ShippingPage />} />
+          <Route path="/accessibility" element={<AccessibilityPage />} />
+
+          {/* "*" matches any address not listed above, so it must stay last */}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+
+      {/* The footer shows on every page */}
+      <Footer />
     </>
   );
 }
