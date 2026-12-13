@@ -4,10 +4,14 @@ import ProductPage from "./pages/ProductPage";
 import CartPage from "./pages/CartPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { useCart } from "./context/useCart";
+import { useFocusOnPageChange } from "./hooks/useFocusOnPageChange";
 
 function App() {
   // The header shows how many things are in the cart
   const { itemCount } = useCart();
+
+  // Moves focus to the new heading after each page change
+  useFocusOnPageChange();
 
   return (
     <>
@@ -20,9 +24,7 @@ function App() {
           Cart ({itemCount})
         </Link>
 
-        {/* aria-live makes screen readers announce changes to this text,
-            so blind users hear when something is added. It's hidden on screen
-            because sighted users already see the count change. */}
+        {/* aria-live makes screen readers announce changes to this text */}
         <p className="visually-hidden" aria-live="polite">
           {itemCount} {itemCount === 1 ? "item" : "items"} in cart
         </p>

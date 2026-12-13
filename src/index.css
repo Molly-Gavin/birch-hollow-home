@@ -365,3 +365,47 @@ a:focus-visible {
 .banner-subtitle {
   margin: 0.25rem 0 0;
 }
+
+/* ---------- Whole card clickable ---------- */
+
+/* The card becomes the reference point for the stretched link below */
+.product-card {
+  position: relative;
+  transition: box-shadow 0.15s ease;
+}
+
+/* "Stretched link": an invisible layer from the product name link
+   covers the whole card. Clicking anywhere opens the product,
+   but screen readers still hear just one link: the product name. */
+.product-name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Lifts the button above the invisible layer,
+   so Add to cart still adds to the cart instead of opening the page */
+.product-card .button {
+  position: relative;
+  z-index: 1;
+}
+
+/* A stronger shadow on hover shows the whole card is clickable */
+.product-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* When the name link has keyboard focus, outline the whole card,
+   so keyboard users see the same clickable area mouse users do */
+.product-card:has(.product-name a:focus-visible) {
+  outline: 3px solid #f2b705;
+  outline-offset: 2px;
+}
+
+/* ---------- Focused headings ---------- */
+
+/* Headings get focus from code, not from Tab.
+   They aren't clickable, so an outline would only confuse people. */
+h1:focus {
+  outline: none;
+}
