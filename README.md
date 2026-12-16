@@ -1,5 +1,7 @@
 # Birch Hollow Home
 
+[![Tests](https://github.com/Molly-Gavin/birch-hollow-home/actions/workflows/tests.yml/badge.svg)](https://github.com/Molly-Gavin/birch-hollow-home/actions/workflows/tests.yml)
+
 A demo online store for a fictional Vermont home goods shop, built with React and TypeScript.
 
 **Live site:** https://molly-gavin.github.io/birch-hollow-home/
@@ -27,6 +29,23 @@ Accessibility was part of the build from the start, measured against WCAG 2.2:
 - Product cards are fully clickable while keeping a single link for screen readers
 - Text colors meet WCAG AA contrast
 
+## Testing
+
+The site has automated end to end tests written in TypeScript with Playwright. GitHub runs them on every push, on a desktop screen and a phone screen.
+
+- **Home page:** headings, the product grid, category filters, sold out items, product pages, and the not found page
+- **Cart:** adding items, changing quantities, removing items, subtotals, and saving the cart after a refresh
+- **Checkout:** error messages for every field, error messages connected to their fields for screen readers, and a complete order
+- **Accessibility:** an axe scan of every page against WCAG 2.2 Level AA, including the cart with items and the checkout form with errors showing
+- **Focus:** after moving to a new page, focus goes to the main heading
+
+Testing found two real bugs while I was building the site: an automated test caught the category filters missing from the home page, and manual testing found that the footer filter links didn't move focus to the top.
+
+To run the tests on your computer:
+
+    npx playwright install chromium
+    npx playwright test
+
 ## Built with
 
 - React 19
@@ -36,6 +55,8 @@ Accessibility was part of the build from the start, measured against WCAG 2.2:
 - React Hook Form and Zod
 - ESLint
 - GitHub Actions and GitHub Pages
+- Playwright (end to end testing)
+- axe (automated accessibility testing)
 
 ## Run it on your computer
 
