@@ -10,7 +10,9 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+# Pinned to Ubuntu 24.04. The newer image (26.04) had a broken
+# Microsoft package source that stopped the browser install.
+    runs-on: ubuntu-24.04
 
     # Stop if something hangs, instead of waiting forever
     timeout-minutes: 15
